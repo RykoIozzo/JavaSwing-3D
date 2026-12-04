@@ -3,10 +3,10 @@ package mainApp.windows;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class WindowListener implements ActionListener {
+public class WindowListenerMy implements ActionListener {
     private WindowTDC window;
 
-    public WindowListener(WindowTDC window){
+    public WindowListenerMy(WindowTDC window){
         this.window = window;
     }
 

@@ -48,6 +48,7 @@ public abstract class FrameTDC extends JPanel{
     }
 
     private void fillFrame(JPanel self){
+        this.resize();
         frame.add(self);
         this.revalidate();
         frame.pack();
@@ -65,14 +66,22 @@ public abstract class FrameTDC extends JPanel{
         return screenWidth;
     }
 
+    protected void resize(){
+        if(isFullscreen){
+            this.setPreferredSize(new Dimension(getScreenWidth(), getScreenHeight()));
+        }
+        else{
+            this.setPreferredSize(new Dimension(AspectFrame.PROGRAM_WIDTH, AspectFrame.PROGRAM_HEIGHT));
+        }
+    }
+
     public void goFullscreen(){
         spawnNewFrame(true);
     }
     public void goWindowed(){
         spawnNewFrame(false);
     }
+    public abstract void addScreen(ScreenTDC screen);
 
-    public void giveScreen(ScreenTDC screen){
-        this.screen = screen;
-    }
+
 }

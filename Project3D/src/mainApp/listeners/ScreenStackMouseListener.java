@@ -1,23 +1,24 @@
-package mainApp.windows;
+package mainApp.listeners;
+
+import mainApp.screens.ScreenStack;
 
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 
-public class EyeMouseListener implements MouseListener, MouseMotionListener {
+public class ScreenStackMouseListener implements MouseMotionListener, MouseListener{
 
-    private EyeWindow window;
+    private ScreenStack screenStack;
     private int x;
     private int y;
-    boolean motionTrackingActivated = false;
 
-    public EyeMouseListener(EyeWindow window){
-        this.window = window;
+    public ScreenStackMouseListener(ScreenStack screenStack){
+        this.screenStack = screenStack;
     }
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        motionTrackingActivated = true;
+        screenStack.handleClick(e.getX(), e.getY());
     }
 
     @Override
@@ -27,19 +28,17 @@ public class EyeMouseListener implements MouseListener, MouseMotionListener {
 
     @Override
     public void mouseReleased(MouseEvent e) {
-
     }
 
     @Override
     public void mouseEntered(MouseEvent e) {
         x = e.getX();
         y = e.getY();
-        motionTrackingActivated = true;
+        screenStack.requestFocus();
     }
 
     @Override
     public void mouseExited(MouseEvent e) {
-        motionTrackingActivated = false;
     }
 
     @Override
@@ -49,12 +48,10 @@ public class EyeMouseListener implements MouseListener, MouseMotionListener {
 
     @Override
     public void mouseMoved(MouseEvent e) {
-        if(motionTrackingActivated) {
-            int prevX = x;
-            int prevY = y;
-            x = e.getX();
-            y = e.getY();
-            window.mouseMovement(x - prevX, y - prevY);
-        }
+        int prevX = x;
+        int prevY = y;
+        x = e.getX();
+        y = e.getY();
+        screenStack.mouseMovement(x - prevX, y - prevY);
     }
 }

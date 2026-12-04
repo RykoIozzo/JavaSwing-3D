@@ -1,9 +1,6 @@
 package mainApp.frames;
 
-import mainApp.GameEngine;
 import mainApp.screens.ScreenTDC;
-import mainApp.windows.EyeWindow;
-import mainApp.windows.WindowListener;
 
 import javax.swing.*;
 import java.awt.*;
@@ -28,15 +25,8 @@ public class AspectFrame extends FrameTDC{
     }
     public AspectFrame(boolean isFullscreen){
         super(isFullscreen);
-        if(isFullscreen){
-            this.setPreferredSize(new Dimension(getScreenWidth(), getScreenHeight()));
-        }
-        else{
-            this.setPreferredSize(new Dimension(PROGRAM_WIDTH, PROGRAM_HEIGHT));
-        }
         this.setLayout(new BorderLayout());
         this.addBorders();
-        this.addScreen();
     }
 
     @Override
@@ -63,7 +53,9 @@ public class AspectFrame extends FrameTDC{
         this.add(rightBorder, BorderLayout.EAST);
     }
 
-    private void addScreen(){
+    public void addScreen(ScreenTDC screen){
+        this.screen = screen;
+        screen.setFrame(this);
         if(screen != null){
             this.add(this.screen, BorderLayout.CENTER);
         }
