@@ -1,0 +1,94 @@
+package mainApp.listeners;
+
+import mainApp.TDCPackage.InputTDC;
+import mainApp.screens.ScreenStack;
+
+import javax.swing.*;
+import java.awt.event.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class ScreenStackListener implements KeyListener, ActionListener, MouseListener, MouseMotionListener {
+
+    private ScreenStack screenStack;
+    private int x;
+    private int y;
+
+    private HashMap<Integer, Integer> inputsHeld = new HashMap<Integer, Integer>();
+
+    public ScreenStackListener(ScreenStack screen){
+        screenStack = screen;
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        int keyCode = e.getKeyCode();
+        if(!inputsHeld.containsKey(keyCode)){
+            inputsHeld.put(keyCode, 0);
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        int keyCode = e.getKeyCode();
+        inputsHeld.remove(keyCode);
+    }
+
+    @Override
+    public void mouseClicked(MouseEvent e) {
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+    }
+
+    @Override
+    public void mouseEntered(MouseEvent e) {
+        x = e.getX();
+        y = e.getY();
+        screenStack.requestFocus();
+    }
+
+    @Override
+    public void mouseExited(MouseEvent e) {
+    }
+
+    @Override
+    public void mouseDragged(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mouseMoved(MouseEvent e) {
+        int prevX = x;
+        int prevY = y;
+        x = e.getX();
+        y = e.getY();
+        screenStack.mouseMovement(x - prevX, y - prevY);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        //Tick up Inputs Held
+        for(Integer key : inputsHeld.keySet()){
+            inputsHeld.replace(key, inputsHeld.get(key) + 1);
+            screenStack.triggerHeldInput(key);
+            System.out.print(key);
+        }
+        System.out.println(" ");
+
+        screenStack.doGameTick();
+        //System.out.println("TICK");
+    }
+
+}

@@ -37,4 +37,8 @@ public abstract class ScreenTDC extends JPanel {
 
     public abstract void mouseMovement(int x, int y);
     public abstract void handleClick(int x, int y);
+    public abstract void doGameTick();
+
+    public void triggerHeldInput(int key) {
+    }
 }

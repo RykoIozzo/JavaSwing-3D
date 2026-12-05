@@ -2,14 +2,13 @@ package mainApp.screens;
 
 import mainApp.GameEngine;
 import mainApp.frames.AspectFrame;
-import mainApp.listeners.ScreenStackKeyListener;
-import mainApp.listeners.ScreenStackMouseListener;
+import mainApp.listeners.ScreenStackListener;
 import mainApp.windows.EyeWindow;
-import mainApp.windows.WindowListenerMy;
 import mainApp.windows.WindowTDC;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.util.HashMap;
 
 public class ScreenStack extends ScreenTDC{
@@ -22,18 +21,17 @@ public class ScreenStack extends ScreenTDC{
         super(new CardLayout());
         this.setPreferredSize(new Dimension(AspectFrame.PROGRAM_WIDTH, AspectFrame.PROGRAM_HEIGHT));
         this.addListeners();
+        this.setupKeyBinds();
         addGameWindow();
     }
 
     private void addListeners(){
-        ScreenStackMouseListener mouseListener = new ScreenStackMouseListener(this);
-        this.addMouseListener(mouseListener);
-        this.addMouseMotionListener(mouseListener);
-        this.addKeyListener(new ScreenStackKeyListener(this));
-    }
-
-    private void addKeyListenerX(){
-
+        ScreenStackListener listener = new ScreenStackListener(this);
+        this.addMouseListener(listener);
+        this.addMouseMotionListener(listener);
+        this.addKeyListener(listener);
+        Timer timer = new Timer(AspectFrame.DELAY_MS, listener);
+        timer.start();
     }
 
     public void goToScreen(int index){
@@ -43,13 +41,7 @@ public class ScreenStack extends ScreenTDC{
 
     private void addGameWindow(){
         windowMap.put("0", new EyeWindow(new GameEngine()));
-        WindowListenerMy advanceListener = new WindowListenerMy(windowMap.get("0"));
-        Timer timer = new Timer(AspectFrame.DELAY_MS, advanceListener);
-        timer.start();
         this.add(windowMap.get("0"), "0");
-
-
-
         currentWindow = windowMap.get("0");
     }
 
@@ -60,13 +52,33 @@ public class ScreenStack extends ScreenTDC{
 
     @Override
     public void handleClick(int x, int y) {
-//        if(x > this.getWidth() / 2){
-//            System.out.println("Outer");
-//            goFullscreen();
-//        }
-//        else{
-//            goWindowed();
-//        }
         currentWindow.handleClick(x, y);
     }
+
+    @Override
+    public void doGameTick() {
+        currentWindow.doGameTick();
+    }
+
+    public void keyPressed(int keyCode, int modifiers) {
+        System.out.println(keyCode);
+    }
+
+    public void keyTyped(char keyChar) {
+        System.out.println(keyChar);
+    }
+
+    private void setupKeyBinds() {
+        this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('r'), "rotateTower");
+        this.getActionMap().put("rotateTower", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("r");
+            }
+        });
+    }
+
+
+    //REKEYBIND VIA KEY PRESSED
+    ////this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(keyCode, modifiers), "rotateTower");
 }
