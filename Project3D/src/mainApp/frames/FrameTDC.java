@@ -127,7 +127,7 @@ public abstract class FrameTDC extends JPanel{
         frame.getContentPane().setCursor(blankCursor);
     }
     public void removeCursor(){
-        //setCursor(new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB), new Point(1, 1), "invisibleCursor");
+        setCursor(new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB), new Point(1, 1), "invisibleCursor");
     }
     public void resetCursor(){
         frame.getContentPane().setCursor(defaultCursor);

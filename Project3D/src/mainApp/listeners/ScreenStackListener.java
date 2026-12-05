@@ -80,15 +80,14 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
         int prevY = y;
         x = e.getXOnScreen();
         y = e.getYOnScreen();
-        
         if (screenStack.isFullscreen()) {
-            prevX = getScreenWidth() / 2;
+            prevX = getScreenStackCenterX();
+            prevY = getScreenStackCenterY();
             try {
-                (new Robot()).mouseMove(prevX, getScreenHeight() / 2);
+                (new Robot()).mouseMove(prevX, prevY);
             }
             catch (AWTException ex) {
             }
-            //x+= (175);
         }
         screenStack.mouseMovement(x - prevX, y - prevY);
     }
@@ -106,15 +105,15 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
         //System.out.println("TICK");
     }
 
-    protected int getScreenWidth(){
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        int screenWidth = (int) Math.ceil(screenSize.getWidth());
-        return screenWidth;
+    protected int getScreenStackCenterX(){
+        int screenWidth = screenStack.getWidth();
+        int screenX = screenStack.getX();
+        return screenX + screenWidth / 2;
     }
 
-    protected int getScreenHeight(){
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        int screenWidth = (int) Math.ceil(screenSize.getHeight());
-        return screenWidth;
+    protected int getScreenStackCenterY(){
+        int screenHeight = screenStack.getHeight();
+        int screenY = screenStack.getY();
+        return screenY + screenHeight / 2;
     }
 }
