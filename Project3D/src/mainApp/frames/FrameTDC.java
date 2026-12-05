@@ -84,7 +84,7 @@ public abstract class FrameTDC extends JPanel{
 
     protected void resize(){
         if(isFullscreen){
-            this.setPreferredSize(new Dimension(getScreenWidth() - 200, getScreenHeight() - 200));
+            this.setPreferredSize(new Dimension(getScreenWidth(), getScreenHeight()));
         }
         else{
             this.setPreferredSize(new Dimension(windowedWidth - OVERESTIMATE, windowedHeight - OVERESTIMATE - TAB_HEIGHT));

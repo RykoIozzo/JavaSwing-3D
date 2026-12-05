@@ -78,16 +78,19 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
     public void mouseMoved(MouseEvent e) {
         int prevX = x;
         int prevY = y;
-        x = e.getX();
-        y = e.getY();
-        screenStack.mouseMovement(x - prevX, y - prevY);
+        x = e.getXOnScreen();
+        y = e.getYOnScreen();
+        
         if (screenStack.isFullscreen()) {
+            prevX = getScreenWidth() / 2;
             try {
-                (new Robot()).mouseMove(getScreenWidth() / 2, getScreenHeight() / 2);
+                (new Robot()).mouseMove(prevX, getScreenHeight() / 2);
             }
             catch (AWTException ex) {
             }
+            //x+= (175);
         }
+        screenStack.mouseMovement(x - prevX, y - prevY);
     }
 
     @Override
