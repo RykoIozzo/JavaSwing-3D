@@ -44,4 +44,22 @@ public class Player {
     public double getPhi() {
         return phi;
     }
+
+    public void updatePosition(){
+        x += xVel;
+        y += yVel;
+        z += zVel;
+    }
+
+    public void setVel(int x, int y, int z){
+        xVel = x;
+        yVel = y;
+        zVel = z;
+    }
+
+    public void shove(int x, int y, int z){
+        this.x += x;
+        this.y += y;
+        this.z += z;
+    }
 }

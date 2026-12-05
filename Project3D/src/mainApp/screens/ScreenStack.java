@@ -12,7 +12,6 @@ import java.awt.event.ActionEvent;
 import java.util.HashMap;
 
 public class ScreenStack extends ScreenTDC{
-
     HashMap<String, WindowTDC> windowMap = new HashMap<String, WindowTDC>();
     WindowTDC currentWindow;
     String currentKey = "0";
@@ -57,7 +56,13 @@ public class ScreenStack extends ScreenTDC{
 
     @Override
     public void doGameTick() {
+        super.doGameTick();
         currentWindow.doGameTick();
+    }
+
+    @Override
+    public void triggerHeldInput(int key) {
+        currentWindow.triggerHeldInput(key);
     }
 
     public void keyPressed(int keyCode, int modifiers) {

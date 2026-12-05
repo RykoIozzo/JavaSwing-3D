@@ -4,6 +4,7 @@ import mainApp.TDCPackage.InputTDC;
 import mainApp.screens.ScreenStack;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -15,6 +16,9 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
     private int y;
 
     private HashMap<Integer, Integer> inputsHeld = new HashMap<Integer, Integer>();
+
+    //TODO Cursor_Overestimate Diagnostic
+    public static final int CURSOR_UNDERESTIMATE = 175;
 
     public ScreenStackListener(ScreenStack screen){
         screenStack = screen;
@@ -36,10 +40,13 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
     public void keyReleased(KeyEvent e) {
         int keyCode = e.getKeyCode();
         inputsHeld.remove(keyCode);
+        System.exit(0);
     }
 
     @Override
     public void mouseClicked(MouseEvent e) {
+        screenStack.handleClick(e.getX(), e.getY());
+        screenStack.tog();
     }
 
     @Override
@@ -64,7 +71,7 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
 
     @Override
     public void mouseDragged(MouseEvent e) {
-
+        mouseMoved(e);
     }
 
     @Override
@@ -74,6 +81,13 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
         x = e.getX();
         y = e.getY();
         screenStack.mouseMovement(x - prevX, y - prevY);
+        if (screenStack.isFullscreen()) {
+            try {
+                (new Robot()).mouseMove(getScreenWidth() / 2, getScreenHeight() / 2);
+            }
+            catch (AWTException ex) {
+            }
+        }
     }
 
     @Override
@@ -83,12 +97,21 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
         for(Integer key : inputsHeld.keySet()){
             inputsHeld.replace(key, inputsHeld.get(key) + 1);
             screenStack.triggerHeldInput(key);
-            System.out.print(key);
         }
-        System.out.println(" ");
 
         screenStack.doGameTick();
         //System.out.println("TICK");
     }
 
+    protected int getScreenWidth(){
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        int screenWidth = (int) Math.ceil(screenSize.getWidth());
+        return screenWidth;
+    }
+
+    protected int getScreenHeight(){
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        int screenWidth = (int) Math.ceil(screenSize.getHeight());
+        return screenWidth;
+    }
 }

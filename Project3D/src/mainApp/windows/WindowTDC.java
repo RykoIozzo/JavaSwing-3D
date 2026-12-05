@@ -10,4 +10,5 @@ public abstract class WindowTDC extends JComponent{
     public abstract void mouseMovement(int x, int y);
     public abstract void handleClick(int x, int y);
     public abstract void doGameTick();
+    public abstract void triggerHeldInput(int key);
 }

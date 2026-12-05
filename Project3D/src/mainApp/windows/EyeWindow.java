@@ -16,8 +16,8 @@ public class EyeWindow extends WindowTDC {
         Graphics2D g2 = (Graphics2D) g;
         g2.fillRect(0,0,this.getWidth() / 2, this.getHeight());
         g2.setColor(Color.RED);
-        g2.drawRect(300,300,2,2);
-        g2.fillRect(300 + ((int) (Math.cos(gameEngine.getTheta()) * 100)), 300 + ((int) (Math.sin(gameEngine.getTheta()) * 100)), 10, 10);
+        g2.drawRect(300 + gameEngine.getX(),300 + gameEngine.getY(),2,2);
+        g2.fillRect(300 + ((int) (Math.cos(gameEngine.getTheta()) * 100))+ gameEngine.getX(), 300 + ((int) (Math.sin(gameEngine.getTheta()) * 100)) + gameEngine.getY(), 10, 10);
 
     }
 
@@ -34,5 +34,10 @@ public class EyeWindow extends WindowTDC {
     public void doGameTick() {
         gameEngine.doGameTick();
         this.repaint();
+    }
+
+    @Override
+    public void triggerHeldInput(int key) {
+        gameEngine.triggerHeldInput(key);
     }
 }

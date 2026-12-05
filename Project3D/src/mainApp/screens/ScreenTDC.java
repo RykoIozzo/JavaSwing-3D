@@ -35,10 +35,14 @@ public abstract class ScreenTDC extends JPanel {
         frame.goWindowed();
     }
 
+    public void tog(){frame.toggleFullscreen();}
+
     public abstract void mouseMovement(int x, int y);
     public abstract void handleClick(int x, int y);
-    public abstract void doGameTick();
+    public void doGameTick(){}
+    public abstract void triggerHeldInput(int key);
 
-    public void triggerHeldInput(int key) {
+    public boolean isFullscreen(){
+        return frame.isFullscreen();
     }
 }
