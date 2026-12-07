@@ -69,6 +69,9 @@ public class GameEngine {
     /**
      * //TODO
      * EX turn plan Up and Plan Left into UP-LEFT
+     *
+     * EX if toggle sprint is OFF, Combine  Shift and Foward, into sprint
+     *    If toggle sprint ON, if sprinting turn walk into run
      */
     public void sanatizeActionPlan(){
 

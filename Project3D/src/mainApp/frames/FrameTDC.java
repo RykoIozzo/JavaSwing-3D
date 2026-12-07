@@ -1,6 +1,6 @@
 package mainApp.frames;
 
-import mainApp.screens.ScreenTDC;
+import mainApp.screenStacks.ScreenStackTDC;
 
 import javax.swing.*;
 import java.awt.*;
@@ -10,15 +10,21 @@ import java.awt.image.BufferedImage;
  * Class: FrameTDC
  * <br> Purpose: Contains The Screen, Does not Change with GameTick
  * <br> Restrictions: tdcFrames can't be initialized
+ * <br> Example:
+ * <br> AspectFrame fram = new AspectFrame(false);
+ * <br> fram.addScreen( new ScreenStack());
+ * <br> fram.spawnFrame();
  */
 public abstract class FrameTDC extends JPanel{
 
     private JFrame frame;
-    protected ScreenTDC screen;
+    protected JPanel content;
     private boolean isFullscreen = false;
 
     private int windowedWidth = AspectFrame.PROGRAM_WIDTH;
     private int windowedHeight = AspectFrame.PROGRAM_HEIGHT;
+
+    //TODO Fullscreen in Specific Monitors NVM ROR2 Doesn't even do this ??
     private int windowedX = (int) ((getScreenWidth() - windowedWidth) * .5);
     private int windowedY = (int) ((getScreenHeight() - windowedHeight) * .5) - TAB_HEIGHT;
 
@@ -27,6 +33,10 @@ public abstract class FrameTDC extends JPanel{
     public static final int TAB_HEIGHT = 23;
 
     private Cursor defaultCursor;
+    private int cursorStyle = 0;
+    public static final int DEFAULT_CURSOR = 0;
+    public static final int UNIMPLEMENTED_CURSOR = 1;
+    public static final int INVISIBLE_CURSOR = 2;
 
     FrameTDC(boolean isFullscreen){
         this.isFullscreen = isFullscreen;
@@ -97,6 +107,7 @@ public abstract class FrameTDC extends JPanel{
         windowedX = frame.getX();
         windowedY = frame.getY();
     }
+
     public void goFullscreen(){
         saveBounds();
         spawnNewFrame(true);
@@ -104,30 +115,28 @@ public abstract class FrameTDC extends JPanel{
     public void goWindowed(){
         spawnNewFrame(false);
     }
+
     public void toggleFullscreen(){
         if(isFullscreen){
             goWindowed();
-            resetCursor();
         }
         else{
             goFullscreen();
-            removeCursor();
         }
     }
 
-    public abstract void addScreen(ScreenTDC screen);
+    public abstract void addScreen(ScreenStackTDC screen);
 
     public boolean isFullscreen(){
         return isFullscreen;
     }
 
-
-    public void setCursor(BufferedImage image, Point point, String name){
+    private void setCursor(BufferedImage image, Point point, String name){
         Cursor blankCursor = Toolkit.getDefaultToolkit().createCustomCursor(image, point, name);
         frame.getContentPane().setCursor(blankCursor);
     }
     public void removeCursor(){
-        setCursor(new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB), new Point(1, 1), "invisibleCursor");
+        //setCursor(new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB), new Point(1, 1), "invisibleCursor");
     }
     public void resetCursor(){
         frame.getContentPane().setCursor(defaultCursor);

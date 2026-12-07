@@ -1,7 +1,7 @@
 package mainApp.launchers;
 
 import mainApp.frames.AspectFrame;
-import mainApp.screens.ScreenStack;
+import mainApp.screenStacks.ScreenStack;
 
 public class MainLauncher {
 

@@ -1,4 +1,4 @@
-package mainApp.screens;
+package mainApp.screenStacks;
 
 import mainApp.GameEngine;
 import mainApp.frames.AspectFrame;
@@ -11,10 +11,9 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.util.HashMap;
 
-public class ScreenStack extends ScreenTDC{
-    HashMap<String, WindowTDC> windowMap = new HashMap<String, WindowTDC>();
-    WindowTDC currentWindow;
-    String currentKey = "0";
+public class ScreenStack extends ScreenStackTDC {
+    HashMap<String, WindowTDC> screenMap = new HashMap<String, WindowTDC>();
+    WindowTDC currentScreen;
 
     public ScreenStack(){
         super(new CardLayout());
@@ -25,7 +24,7 @@ public class ScreenStack extends ScreenTDC{
     }
 
     private void addListeners(){
-        ScreenStackListener listener = new ScreenStackListener(this);
+        ScreenStackListener listener = new ScreenStackListener(this, frame);
         this.addMouseListener(listener);
         this.addMouseMotionListener(listener);
         this.addKeyListener(listener);
@@ -39,30 +38,30 @@ public class ScreenStack extends ScreenTDC{
     }
 
     private void addGameWindow(){
-        windowMap.put("0", new EyeWindow(new GameEngine()));
-        this.add(windowMap.get("0"), "0");
-        currentWindow = windowMap.get("0");
+        screenMap.put("0", new EyeWindow(new GameEngine()));
+        this.add(screenMap.get("0"), "0");
+        currentScreen = screenMap.get("0");
     }
 
     @Override
     public void mouseMovement(int x, int y) {
-        currentWindow.mouseMovement(x,y);
+        currentScreen.mouseMovement(x,y);
     }
 
     @Override
     public void handleClick(int x, int y) {
-        currentWindow.handleClick(x, y);
+        currentScreen.handleClick(x, y);
     }
 
     @Override
     public void doGameTick() {
         super.doGameTick();
-        currentWindow.doGameTick();
+        currentScreen.doGameTick();
     }
 
     @Override
     public void triggerHeldInput(int key) {
-        currentWindow.triggerHeldInput(key);
+        currentScreen.triggerHeldInput(key);
     }
 
     public void keyPressed(int keyCode, int modifiers) {

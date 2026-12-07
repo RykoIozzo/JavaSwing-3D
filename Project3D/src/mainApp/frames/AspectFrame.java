@@ -1,6 +1,6 @@
 package mainApp.frames;
 
-import mainApp.screens.ScreenTDC;
+import mainApp.screenStacks.ScreenStackTDC;
 
 import javax.swing.*;
 import java.awt.*;
@@ -32,7 +32,7 @@ public class AspectFrame extends FrameTDC{
     @Override
     public void paintComponent(Graphics g) {
         this.resizeBorders();
-        this.screen.revalidate();
+        this.content.revalidate();
         this.revalidate();
     }
 
@@ -53,11 +53,11 @@ public class AspectFrame extends FrameTDC{
         this.add(rightBorder, BorderLayout.EAST);
     }
 
-    public void addScreen(ScreenTDC screen){
-        this.screen = screen;
+    public void addScreen(ScreenStackTDC screen){
+        this.content = screen;
         screen.setFrame(this);
         if(screen != null){
-            this.add(this.screen, BorderLayout.CENTER);
+            this.add(this.content, BorderLayout.CENTER);
         }
     }
 
@@ -92,7 +92,7 @@ public class AspectFrame extends FrameTDC{
                 topRoundingBuffer = 1;
             }
 
-            this.screen.setPreferredSize( new Dimension(this.getWidth(), (int) (this.getHeight() - (halfSurplus * 2))));
+            this.content.setPreferredSize( new Dimension(this.getWidth(), (int) (this.getHeight() - (halfSurplus * 2))));
             this.topBorder.setPreferredSize( new Dimension(1, ((int) halfSurplus) + topRoundingBuffer));
             this.bottomBorder.setPreferredSize( new Dimension(1, ((int) halfSurplus) + bottomRoundingBuffer));
             this.leftBorder.setPreferredSize( new Dimension(1,1));

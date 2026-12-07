@@ -1,26 +1,31 @@
 package mainApp.listeners;
 
-import mainApp.TDCPackage.InputTDC;
-import mainApp.screens.ScreenStack;
+import mainApp.frames.FrameTDC;
+import mainApp.screenStacks.ScreenStack;
 
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Class: ScreenStackListener
+ * <br> Purpose: Translates Inputs into something GameEngine can read
+ */
 public class ScreenStackListener implements KeyListener, ActionListener, MouseListener, MouseMotionListener {
 
     private ScreenStack screenStack;
+
     private int x;
     private int y;
 
+    private int cursorBehavior = 0;
+    public static final int UNRESTRICTED_CURSOR = 0;
+    public static final int RESTRICTED_CURSOR = 1;
+    public static final int BOUND_CURSOR = 2;
+
     private HashMap<Integer, Integer> inputsHeld = new HashMap<Integer, Integer>();
 
-    //TODO Cursor_Overestimate Diagnostic
-    public static final int CURSOR_UNDERESTIMATE = 175;
-
-    public ScreenStackListener(ScreenStack screen){
+    public ScreenStackListener(ScreenStack screen, FrameTDC frame){
         screenStack = screen;
     }
 
@@ -34,13 +39,13 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
         if(!inputsHeld.containsKey(keyCode)){
             inputsHeld.put(keyCode, 0);
         }
+        System.exit(0);
     }
 
     @Override
     public void keyReleased(KeyEvent e) {
         int keyCode = e.getKeyCode();
         inputsHeld.remove(keyCode);
-        System.exit(0);
     }
 
     @Override
