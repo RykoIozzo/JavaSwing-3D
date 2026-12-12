@@ -43,19 +43,9 @@ public class GameEngine {
 
 
     //Interfacing
-    public void mouseMovement(int x, int y) {
+    public void mouseMovement(double x, double y) {
         player.rotateTheta(x * DEFAULT_MOUSE_SENSITIVITY);
         player.rotatePhi(y * DEFAULT_MOUSE_SENSITIVITY);
-    }
-
-    public void handleClick(int x, int y) {
-    }
-
-    public void keyPressed(int keyCode, int modifiers) {
-        System.out.println(KeyStroke.getKeyStroke(keyCode, modifiers).toString());
-    }
-
-    public void keyTyped(char keyChar) {
     }
 
     public void triggerHeldInput(int key) {

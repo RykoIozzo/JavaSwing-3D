@@ -1,8 +1,11 @@
-package mainApp.screenStacks;
+package mainApp.screens.screenStacks;
 
 import mainApp.GameEngine;
 import mainApp.frames.AspectFrame;
+import mainApp.frames.TestBox;
 import mainApp.listeners.ScreenStackListener;
+import mainApp.screens.screenCards.GameScreen;
+import mainApp.screens.screenCards.ScreenCardTDC;
 import mainApp.windows.EyeWindow;
 import mainApp.windows.WindowTDC;
 
@@ -12,15 +15,36 @@ import java.awt.event.ActionEvent;
 import java.util.HashMap;
 
 public class ScreenStack extends ScreenStackTDC {
-    HashMap<String, WindowTDC> screenMap = new HashMap<String, WindowTDC>();
+    HashMap<String, WindowTDC> screenMap = new HashMap<>();
     WindowTDC currentScreen;
 
+    JLayeredPane layeredPane = new JLayeredPane();
+    JPanel screenStack = new JPanel(new CardLayout()); ;
+
+//    HashMap<String, ScreenCardTDC> screenMap = new HashMap<String, ScreenCardTDC>();
+//    ScreenCardTDC currentScreen;
+
+    TestBox box = new TestBox();
+    TestBox box2 = new TestBox();
+
+    @Override
+    public void paintComponent(Graphics g) {
+        screenStack.setBounds(0,0,this.getWidth(), this.getHeight());
+        box.setBounds(0,0,this.getWidth(),this.getHeight()-100);
+        box2.setBounds(0,this.getHeight()-100,this.getWidth(),100);
+    }
+
     public ScreenStack(){
-        super(new CardLayout());
+        super();
         this.setPreferredSize(new Dimension(AspectFrame.PROGRAM_WIDTH, AspectFrame.PROGRAM_HEIGHT));
         this.addListeners();
         this.setupKeyBinds();
-        addGameWindow();
+
+        addGame();
+        layeredPane.add(screenStack, JLayeredPane.DEFAULT_LAYER);
+        layeredPane.add(box, JLayeredPane.MODAL_LAYER);
+        layeredPane.add(box2, JLayeredPane.MODAL_LAYER);
+        this.add(layeredPane);
     }
 
     private void addListeners(){
@@ -33,14 +57,14 @@ public class ScreenStack extends ScreenStackTDC {
     }
 
     public void goToScreen(int index){
-        CardLayout cl = (CardLayout)(this.getLayout());
-        cl.show(this, "" + index);
+        CardLayout cl = (CardLayout)(screenStack.getLayout());
+        cl.show(screenStack, "" + index);
     }
 
-    private void addGameWindow(){
-        screenMap.put("0", new EyeWindow(new GameEngine()));
-        this.add(screenMap.get("0"), "0");
-        currentScreen = screenMap.get("0");
+    private void addGame(){
+        WindowTDC gameScreen = new EyeWindow(new GameEngine());
+        screenStack.add(gameScreen , "0");
+        currentScreen = gameScreen;
     }
 
     @Override
@@ -55,7 +79,8 @@ public class ScreenStack extends ScreenStackTDC {
 
     @Override
     public void doGameTick() {
-        super.doGameTick();
+        box.tick();
+        box2.tick();
         currentScreen.doGameTick();
     }
 

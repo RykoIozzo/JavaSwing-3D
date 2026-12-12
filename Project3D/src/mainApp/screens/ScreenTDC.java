@@ -1,4 +1,18 @@
 package mainApp.screens;
 
-public class ScreenTDC {
+import javax.swing.*;
+import java.awt.*;
+
+public abstract class ScreenTDC extends JPanel {
+    public ScreenTDC(LayoutManager layout){
+        super(layout);
+    }
+    public ScreenTDC(){
+        super( new BorderLayout() );
+    }
+
+    public abstract void mouseMovement(int x, int y);
+    public abstract void handleClick(int x, int y);
+    public abstract void doGameTick();
+    public abstract void triggerHeldInput(int key);
 }

@@ -1,6 +1,8 @@
 package mainApp.launchers;
 
+import mainApp.GameEngine;
 import mainApp.frames.AspectFrame;
+import mainApp.windows.EyeWindow;
 
 import javax.swing.*;
 import java.awt.*;
@@ -13,9 +15,19 @@ public class TestLauncher {
         frame.setSize(AspectFrame.PROGRAM_WIDTH, AspectFrame.PROGRAM_HEIGHT);
         frame.setVisible(true);
 
+        JPanel panel = new JPanel(new CardLayout());
+        panel.setPreferredSize(new Dimension(AspectFrame.PROGRAM_WIDTH, AspectFrame.PROGRAM_HEIGHT));
+        frame.add(panel);
+
+        JPanel testPanel = new JPanel();
+        testPanel.add(new JLabel("TEster"));
+        panel.add(testPanel, "0");
+
+
+
         // Create a JLayeredPane to manage the layering of components.
         JLayeredPane layeredPane = new JLayeredPane();
-        frame.add(layeredPane); // Add the JLayeredPane to the JFrame.
+        panel.add(layeredPane, "1"); // Add the JLayeredPane to the JFrame.
 
         // Create three colored panels to add to the layered pane.
         JPanel panel1 = createColoredPanel(Color.RED, 100, 100, 200, 200);
@@ -33,6 +45,9 @@ public class TestLauncher {
         layeredPane.add(panel1, JLayeredPane.DEFAULT_LAYER);
         layeredPane.add(panel2, JLayeredPane.PALETTE_LAYER);
         layeredPane.add(panel3, JLayeredPane.MODAL_LAYER);
+
+        CardLayout cl2 = (CardLayout)(panel.getLayout());
+        cl2.show(panel, "1");
 
     }
 

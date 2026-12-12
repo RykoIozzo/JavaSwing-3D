@@ -1,8 +1,8 @@
-package mainApp.screenStacks;
+package mainApp.screens.screenStacks;
 
 import mainApp.frames.FrameTDC;
+import mainApp.screens.ScreenTDC;
 
-import javax.swing.*;
 import java.awt.*;
 
 /**
@@ -10,7 +10,7 @@ import java.awt.*;
  * <br> Purpose:
  * <br> Description: Repaints every GameTick
  */
-public abstract class ScreenStackTDC extends JPanel {
+public abstract class ScreenStackTDC extends ScreenTDC {
     protected FrameTDC frame;
 
     public ScreenStackTDC(LayoutManager layout){
@@ -32,11 +32,6 @@ public abstract class ScreenStackTDC extends JPanel {
     }
 
     public void tog(){frame.toggleFullscreen();}
-
-    public abstract void mouseMovement(int x, int y);
-    public abstract void handleClick(int x, int y);
-    public void doGameTick(){}
-    public abstract void triggerHeldInput(int key);
 
     public boolean isFullscreen(){
         return frame.isFullscreen();

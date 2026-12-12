@@ -1,7 +1,7 @@
 package mainApp.listeners;
 
 import mainApp.frames.FrameTDC;
-import mainApp.screenStacks.ScreenStack;
+import mainApp.screens.screenStacks.ScreenStack;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -39,7 +39,6 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
         if(!inputsHeld.containsKey(keyCode)){
             inputsHeld.put(keyCode, 0);
         }
-        System.exit(0);
     }
 
     @Override

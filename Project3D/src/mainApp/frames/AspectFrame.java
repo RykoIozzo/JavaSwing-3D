@@ -1,6 +1,6 @@
 package mainApp.frames;
 
-import mainApp.screenStacks.ScreenStackTDC;
+import mainApp.screens.screenStacks.ScreenStackTDC;
 
 import javax.swing.*;
 import java.awt.*;
