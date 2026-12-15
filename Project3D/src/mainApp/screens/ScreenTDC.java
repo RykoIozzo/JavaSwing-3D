@@ -15,4 +15,9 @@ public abstract class ScreenTDC extends JPanel {
     public abstract void handleClick(int x, int y);
     public abstract void doGameTick();
     public abstract void triggerHeldInput(int key);
+
+    @Override
+    public void setBounds(int x, int y, int width , int height){
+        super.setBounds(x,y,width,height);
+    }
 }

@@ -30,6 +30,7 @@ public class ScreenStack extends ScreenStackTDC {
     @Override
     public void paintComponent(Graphics g) {
         screenStack.setBounds(0,0,this.getWidth(), this.getHeight());
+        currentScreen.setBounds(0 ,0, this.getWidth(), this.getHeight());
         box.setBounds(0,0,this.getWidth(),this.getHeight()-100);
         box2.setBounds(0,this.getHeight()-100,this.getWidth(),100);
     }

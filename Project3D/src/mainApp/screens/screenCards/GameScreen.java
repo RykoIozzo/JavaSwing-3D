@@ -14,6 +14,10 @@ public class GameScreen extends ScreenCardTDC {
     public GameScreen(){
         super();
         layeredPane = new JLayeredPane();
+        gameEngine = new GameEngine();
+        eyeWindow = new EyeWindow(gameEngine);
+        layeredPane.add(eyeWindow, JLayeredPane.DEFAULT_LAYER);
+        this.add(layeredPane);
     }
 
     @Override
@@ -36,23 +40,9 @@ public class GameScreen extends ScreenCardTDC {
         eyeWindow.triggerHeldInput(key);
     }
 
-    public void initializeComponents(){
-        //Initialization
-        gameEngine = new GameEngine();
-        eyeWindow = new EyeWindow(gameEngine);
-
-
-        //Windows
-        System.out.println(this.getWidth());
-        System.out.println(this.getHeight());
-//        eyeWindow.setBounds(0,0,this.getWidth(),this.getHeight());
-        layeredPane.add(eyeWindow, JLayeredPane.DEFAULT_LAYER);
-
-
-        //Menus
-
-
-        //Final
-        this.add(layeredPane);
+    @Override
+    public void setBounds(int x, int y, int width, int height) {
+        super.setBounds(x,y,width,height);
+        eyeWindow.setBounds(x,y,width,height);
     }
 }
