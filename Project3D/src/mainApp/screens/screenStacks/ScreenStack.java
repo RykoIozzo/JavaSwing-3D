@@ -15,14 +15,12 @@ import java.awt.event.ActionEvent;
 import java.util.HashMap;
 
 public class ScreenStack extends ScreenStackTDC {
-    HashMap<String, WindowTDC> screenMap = new HashMap<>();
-    WindowTDC currentScreen;
+    HashMap<String, ScreenCardTDC> screenMap = new HashMap<String, ScreenCardTDC>();
+    ScreenCardTDC currentScreen;
 
+    //Base Components
     JLayeredPane layeredPane = new JLayeredPane();
     JPanel screenStack = new JPanel(new CardLayout()); ;
-
-//    HashMap<String, ScreenCardTDC> screenMap = new HashMap<String, ScreenCardTDC>();
-//    ScreenCardTDC currentScreen;
 
     TestBox box = new TestBox();
     TestBox box2 = new TestBox();
@@ -63,7 +61,7 @@ public class ScreenStack extends ScreenStackTDC {
     }
 
     private void addGame(){
-        WindowTDC gameScreen = new EyeWindow(new GameEngine());
+        ScreenCardTDC gameScreen = new GameScreen();
         screenStack.add(gameScreen , "0");
         currentScreen = gameScreen;
     }

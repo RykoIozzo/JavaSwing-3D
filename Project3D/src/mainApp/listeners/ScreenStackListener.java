@@ -19,9 +19,9 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
     private int y;
 
     private int cursorBehavior = 0;
-    public static final int UNRESTRICTED_CURSOR = 0;
-    public static final int RESTRICTED_CURSOR = 1;
-    public static final int BOUND_CURSOR = 2;
+    public static final int CURSOR_UNRESTRICTED = 0;
+    public static final int CURSOR_RESTRICTED = 1;
+    public static final int CURSOR_BOUND = 2;
 
     private HashMap<Integer, Integer> inputsHeld = new HashMap<Integer, Integer>();
 
@@ -84,7 +84,7 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
         int prevY = y;
         x = e.getXOnScreen();
         y = e.getYOnScreen();
-        if (screenStack.isFullscreen()) {
+        if (cursorBehavior == CURSOR_BOUND) {
             prevX = getScreenStackCenterX();
             prevY = getScreenStackCenterY();
             try {
@@ -119,5 +119,9 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
         int screenHeight = screenStack.getHeight();
         int screenY = screenStack.getY();
         return screenY + screenHeight / 2;
+    }
+
+    public void setCursorBehavior(int behavior){
+        cursorBehavior = behavior;
     }
 }

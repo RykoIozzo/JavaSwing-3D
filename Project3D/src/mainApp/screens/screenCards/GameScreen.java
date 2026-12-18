@@ -7,10 +7,15 @@ import javax.swing.*;
 
 public class GameScreen extends ScreenCardTDC {
 
+    //Base
     JLayeredPane layeredPane;
     GameEngine gameEngine;
 
+    //Components
     EyeWindow eyeWindow;
+
+    //
+
     public GameScreen(){
         super();
         layeredPane = new JLayeredPane();
