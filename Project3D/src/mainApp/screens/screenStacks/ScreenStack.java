@@ -22,6 +22,9 @@ public class ScreenStack extends ScreenStackTDC {
     JLayeredPane layeredPane = new JLayeredPane();
     JPanel screenStack = new JPanel(new CardLayout()); ;
 
+    //Input
+    ScreenStackListener listener;
+
     TestBox box = new TestBox();
     TestBox box2 = new TestBox();
 
@@ -44,10 +47,12 @@ public class ScreenStack extends ScreenStackTDC {
         layeredPane.add(box, JLayeredPane.MODAL_LAYER);
         layeredPane.add(box2, JLayeredPane.MODAL_LAYER);
         this.add(layeredPane);
+
+
     }
 
     private void addListeners(){
-        ScreenStackListener listener = new ScreenStackListener(this, frame);
+        this.listener = new ScreenStackListener(this, frame);
         this.addMouseListener(listener);
         this.addMouseMotionListener(listener);
         this.addKeyListener(listener);
@@ -81,6 +86,7 @@ public class ScreenStack extends ScreenStackTDC {
         box.tick();
         box2.tick();
         currentScreen.doGameTick();
+        this.repaint();
     }
 
     @Override
@@ -97,11 +103,28 @@ public class ScreenStack extends ScreenStackTDC {
     }
 
     private void setupKeyBinds() {
-        this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('r'), "rotateTower");
-        this.getActionMap().put("rotateTower", new AbstractAction() {
+        this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('z'), "z");
+        this.getActionMap().put("z", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println("r");
+                listener.setCursorBehavior(ScreenStackListener.CURSOR_UNRESTRICTED);
+                System.out.println("Cursor UnRestricted");
+            }
+        });
+        this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('x'), "x");
+        this.getActionMap().put("x", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                listener.setCursorBehavior(ScreenStackListener.CURSOR_RESTRICTED);
+                System.out.println("Cursor Restricted");
+            }
+        });
+        this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('c'), "c");
+        this.getActionMap().put("c", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                listener.setCursorBehavior(ScreenStackListener.CURSOR_BOUND);
+                System.out.println("Cursor Bound");
             }
         });
     }

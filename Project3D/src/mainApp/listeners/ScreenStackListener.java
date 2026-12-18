@@ -106,7 +106,6 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
         }
 
         screenStack.doGameTick();
-        //System.out.println("TICK");
     }
 
     protected int getScreenStackCenterX(){

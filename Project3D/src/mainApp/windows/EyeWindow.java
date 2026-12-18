@@ -32,7 +32,7 @@ public class EyeWindow extends WindowTDC {
     @Override
     public void doGameTick() {
         gameEngine.doGameTick();
-        this.repaint();
+        //this.repaint();
     }
 
     @Override
