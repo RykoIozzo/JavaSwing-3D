@@ -14,6 +14,8 @@ public class Player {
     private double phi;
     private double roll;
 
+    public static final double DEFAULT_MOVE_SPEED = 3;
+
 
     public Player(){
 
@@ -61,5 +63,14 @@ public class Player {
         this.x += x;
         this.y += y;
         this.z += z;
+    }
+
+    public double getMoveSpeed(){
+        return DEFAULT_MOVE_SPEED;
+    }
+
+    public void walk(double direction){
+        xVel = Math.cos(direction) * getMoveSpeed();
+        yVel = Math.sin(direction) * getMoveSpeed();
     }
 }

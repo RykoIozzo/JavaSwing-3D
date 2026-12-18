@@ -19,24 +19,4 @@ public class EyeWindow extends WindowTDC {
         g2.drawRect(300 + gameEngine.getX(),300 + gameEngine.getY(),2,2);
         g2.fillRect(300 + ((int) (Math.cos(gameEngine.getTheta()) * 100))+ gameEngine.getX(), 300 + ((int) (Math.sin(gameEngine.getTheta()) * 100)) + gameEngine.getY(), 10, 10);
     }
-
-    @Override
-    public void mouseMovement(int x, int y) {
-        gameEngine.mouseMovement(x,y);
-    }
-
-    @Override
-    public void handleClick(int x, int y) {
-    }
-
-    @Override
-    public void doGameTick() {
-        gameEngine.doGameTick();
-        //this.repaint();
-    }
-
-    @Override
-    public void triggerHeldInput(int key) {
-        gameEngine.triggerHeldInput(key);
-    }
 }

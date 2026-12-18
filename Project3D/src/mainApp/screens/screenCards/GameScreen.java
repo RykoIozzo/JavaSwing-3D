@@ -1,6 +1,7 @@
 package mainApp.screens.screenCards;
 
 import mainApp.GameEngine;
+import mainApp.interpretor.GameInterpreter;
 import mainApp.windows.EyeWindow;
 
 import javax.swing.*;
@@ -20,6 +21,7 @@ public class GameScreen extends ScreenCardTDC {
         super();
         layeredPane = new JLayeredPane();
         gameEngine = new GameEngine();
+        interpreter = new GameInterpreter(gameEngine);
         eyeWindow = new EyeWindow(gameEngine);
         layeredPane.add(eyeWindow, JLayeredPane.DEFAULT_LAYER);
         this.add(layeredPane);
@@ -37,12 +39,9 @@ public class GameScreen extends ScreenCardTDC {
 
     @Override
     public void doGameTick() {
-        eyeWindow.doGameTick();
-    }
-
-    @Override
-    public void triggerHeldInput(int key) {
-        eyeWindow.triggerHeldInput(key);
+        interpreter.doGameTick();
+        gameEngine.doGameTick();
+        this.repaint();
     }
 
     @Override

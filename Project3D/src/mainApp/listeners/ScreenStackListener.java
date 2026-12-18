@@ -17,13 +17,13 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
 
     private int x;
     private int y;
+    private int prevX;
+    private int prevY;
 
     private int cursorBehavior = 0;
     public static final int CURSOR_UNRESTRICTED = 0;
     public static final int CURSOR_RESTRICTED = 1;
     public static final int CURSOR_BOUND = 2;
-
-    private HashMap<Integer, Integer> inputsHeld = new HashMap<Integer, Integer>();
 
     public ScreenStackListener(ScreenStack screen, FrameTDC frame){
         screenStack = screen;
@@ -35,37 +35,33 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
 
     @Override
     public void keyPressed(KeyEvent e) {
-        int keyCode = e.getKeyCode();
-        if(!inputsHeld.containsKey(keyCode)){
-            inputsHeld.put(keyCode, 0);
-        }
+        screenStack.keyPressed(e);
     }
 
     @Override
     public void keyReleased(KeyEvent e) {
-        int keyCode = e.getKeyCode();
-        inputsHeld.remove(keyCode);
+        screenStack.keyReleased(e);
     }
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        screenStack.handleClick(e.getX(), e.getY());
-        screenStack.tog();
+        screenStack.handleClick(e);
     }
 
     @Override
     public void mousePressed(MouseEvent e) {
-
+        screenStack.mousePressed(e);
     }
 
     @Override
     public void mouseReleased(MouseEvent e) {
+        screenStack.mouseReleased();
     }
 
     @Override
     public void mouseEntered(MouseEvent e) {
-        x = e.getX();
-        y = e.getY();
+        prevX = e.getX();
+        prevY = e.getY();
         screenStack.requestFocus();
     }
 
@@ -98,13 +94,6 @@ public class ScreenStackListener implements KeyListener, ActionListener, MouseLi
 
     @Override
     public void actionPerformed(ActionEvent e) {
-
-        //Tick up Inputs Held
-        for(Integer key : inputsHeld.keySet()){
-            inputsHeld.replace(key, inputsHeld.get(key) + 1);
-            screenStack.triggerHeldInput(key);
-        }
-
         screenStack.doGameTick();
     }
 
